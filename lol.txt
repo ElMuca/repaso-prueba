@@ -1,0 +1,182 @@
+1. ¿Qué hace load()
+function load(){
+    verVehiculos();
+}
+
+window.onload = load;
+
+Qué decir
+
+Cuando la página termina de cargar, se ejecuta la función load(), que llama a verVehiculos(). Esto permite mostrar automáticamente los vehículos guardados en LocalStorage.
+
+2. ¿Qué hace guardarVehiculo()
+
+Esta es la función más importante.
+
+Paso 1 Crear arreglo
+var vehiculos = [];
+
+Creo un arreglo vacío donde voy a almacenar los vehículos.
+
+Paso 2 Recuperar datos existentes
+if(localStorage.getItem(vehiculos) != null){
+    vehiculos = JSON.parse(localStorage.getItem(vehiculos));
+}
+
+Qué decir
+
+Verifico si ya existen vehículos guardados en LocalStorage. Si existen, los recupero y los convierto desde texto JSON a un arreglo JavaScript usando JSON.parse().
+
+Paso 3 Crear objeto vehículo
+var vehiculo = {
+    patente ...
+    marca ...
+};
+
+Qué decir
+
+Creo un objeto con los datos ingresados en el formulario.
+
+Ejemplo
+
+{
+    patente ABCD12,
+    marca Toyota,
+    modelo Yaris
+}
+Paso 4 Agregar al arreglo
+vehiculos.push(vehiculo);
+
+Qué decir
+
+Agrego el nuevo vehículo al arreglo utilizando push().
+
+Paso 5 Guardar en LocalStorage
+localStorage.setItem(vehiculos, JSON.stringify(vehiculos));
+
+Pregunta clásica del profe
+¿Por qué usaste JSON.stringify
+
+Respuesta
+
+Porque LocalStorage solamente almacena texto. JSON.stringify convierte el arreglo de objetos en una cadena de texto para poder guardarlo.
+
+Paso 6 Limpiar formulario
+document.getElementById(formVehiculo).reset();
+
+Qué decir
+
+Limpio los campos del formulario después de guardar.
+
+Paso 7 Actualizar lista
+verVehiculos();
+
+Qué decir
+
+Vuelvo a mostrar los vehículos para que aparezca inmediatamente el recién agregado.
+
+3. ¿Qué hace verVehiculos()
+
+Esta función corresponde al READ del CRUD.
+
+Recupera datos
+vehiculos = JSON.parse(localStorage.getItem(vehiculos));
+
+Qué decir
+
+Obtengo los vehículos almacenados en LocalStorage.
+
+Obtiene contenedor
+var contenedor = document.getElementById(listaVehiculos);
+
+Qué decir
+
+Obtengo el elemento HTML donde se mostrarán los vehículos.
+
+Recorre el arreglo
+vehiculos.forEach(e = {
+
+Pregunta típica
+¿Qué es e
+
+Respuesta
+
+e representa cada vehículo del arreglo mientras se recorre con forEach().
+
+Genera HTML dinámicamente
+vehiculoHtml += `
+div class=vehiculo
+...
+div
+`;
+
+Qué decir
+
+Utilizo template literals (backticks) para construir el HTML de cada vehículo.
+
+Inserta el HTML
+contenedor.innerHTML = vehiculoHtml;
+
+Qué decir
+
+Inserto todo el contenido generado dentro del contenedor.
+
+4. ¿Qué hace eliminarVehiculo()
+
+Corresponde al DELETE del CRUD.
+
+Busca la posición
+var i = vehiculos.findIndex(r = r.patente == pat);
+
+Pregunta típica
+¿Qué hace findIndex
+
+Respuesta
+
+Busca la posición del vehículo cuya patente coincide con la patente recibida como parámetro.
+
+Elimina
+vehiculos.splice(i, 1);
+
+Pregunta típica
+¿Qué hace splice
+
+Respuesta
+
+Elimina elementos de un arreglo. En este caso elimina 1 elemento desde la posición encontrada.
+
+Guarda nuevamente
+localStorage.setItem(...)
+
+Qué decir
+
+Actualizo LocalStorage para que el vehículo eliminado desaparezca permanentemente.
+
+Actualiza la vista
+verVehiculos();
+
+Qué decir
+
+Refresco la lista para mostrar los cambios inmediatamente.
+
+Preguntas que casi seguro pueden salir
+¿Qué es LocalStorage
+
+Es un almacenamiento local del navegador que permite guardar información de forma permanente incluso si se cierra la página.
+
+¿Qué diferencia hay entre JSON.parse() y JSON.stringify()
+
+JSON.stringify() convierte objetos a texto para guardar.
+
+JSON.parse() convierte ese texto nuevamente a objetos JavaScript.
+
+¿Qué CRUD tienes implementado
+Create → guardarVehiculo()
+Read → verVehiculos()
+Delete → eliminarVehiculo()
+
+Y si el profe pregunta por Update
+
+En esta versión implementé Crear, Listar y Eliminar. La actualización podría agregarse reutilizando el formulario y modificando el objeto existente en LocalStorage.
+
+Si te preguntan línea por línea, con esto deberías defender el código sin problemas. De hecho, es un CRUD bastante básico y apropiado para una evaluación de Introducción al Front-End.
